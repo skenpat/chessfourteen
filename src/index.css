@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-chess: "Times New Roman", "DejaVu Serif", serif;
+}
+
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --bg-hero-a: #333333;
+  --bg-hero-b: #3d3d3d;
+  --bg-features: #2f2e2f;
+  --bg-footer: #282829;
+  --card-light: #e8e8e8;
+  --btn-dark: #141414;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+  background: var(--bg-features);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: var(--bg-features);
+  color: #ffffff;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #ffffff;
+  color: #181818;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #262626;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid #262626;
+  border-radius: 999px;
+  background: #5a5a5a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8a8a8a;
+}
+
+/* Pola checkerboard hero 1:1 seperti referensi MoveChess (8 kotak melintang) */
+.ref-hero-checker {
+  background-color: #303031;
+  background-image:
+    conic-gradient(
+      #3a3a3b 25%,
+      #303031 0 50%,
+      #3a3a3b 0 75%,
+      #303031 0
+    );
+  background-size: 25vw 25vw;
+  background-position: left top;
+}
+
+@media (min-width: 1600px) {
+  .ref-hero-checker {
+    background-size: 400px 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ref-hero-checker {
+    background-size: 50vw 50vw;
+  }
+}
+
+/* Mask lembut agar ilustrasi fitur menyatu tak kasat mata ke #2f2e2f */
+.ref-radial-mask {
+  -webkit-mask-image: radial-gradient(ellipse 80% 82% at 50% 50%, #000 66%, transparent 98%);
+  mask-image: radial-gradient(ellipse 80% 82% at 50% 50%, #000 66%, transparent 98%);
+}
+
+/* Mask vertikal agar bagian atas lantai papan catur footer melebur sempurna */
+.ref-footer-mask {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 22%, #000 48%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 22%, #000 48%, #000 100%);
+}
+
+.font-chess {
+  font-family: var(--font-chess);
+  font-synthesis: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
